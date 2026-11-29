@@ -2,7 +2,8 @@
 'use strict';
 const COURSE='surveying2-2026-2',MARK='survey2-peer-v1';
 const MULTIPLIERS=Object.freeze({'상':1,'중':0.95,'하':0.85});
-function ratingLabel(value){return value==='미참여'?'미참여 · 교수 결정':`${value} × ${MULTIPLIERS[value]===1?'1.0':MULTIPLIERS[value]}`;}
+const BASE_PERCENT=85,BONUS_PERCENT=Object.freeze({'상':15,'중':10,'하':0});
+function ratingLabel(value){return value==='미참여'?'미참여 · 교수 별도 결정':value==='하'?'하 · 가산 없음':`${value} · ${BONUS_PERCENT[value]}% 가산`;}
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -60,6 +61,6 @@ async function review(directory,config,records,key){
  return {latest,errors};
 }
 function issueBody(envelope){return '조원 상호평가 암호화 제출입니다. 평가 점수나 열람 키를 본문·댓글에 추가하지 마세요.\n\n<!-- '+MARK+'\n'+JSON.stringify(envelope)+'\n-->';}
-const api={COURSE,MULTIPLIERS,ratingLabel,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,issueBody};
+const api={COURSE,MULTIPLIERS,BASE_PERCENT,BONUS_PERCENT,ratingLabel,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,issueBody};
 if(typeof module!=='undefined')module.exports=api;else root.PeerCore=api;
 })(typeof window!=='undefined'?window:globalThis);

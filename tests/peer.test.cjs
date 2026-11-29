@@ -23,7 +23,10 @@ async function main(){
  await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'10'},{target:13,value:'하'}]));
  const member=await C.seal(dir,config,12,[{target:11,value:'중'}]);
  assert.deepEqual(C.MULTIPLIERS,{'상':1,'중':0.95,'하':0.85});
- assert.equal(C.ratingLabel('미참여'),'미참여 · 교수 결정');
+ assert.equal(C.ratingLabel('미참여'),'미참여 · 교수 별도 결정');
+ assert.equal(C.BASE_PERCENT,85);assert.deepEqual(C.BONUS_PERCENT,{'상':15,'중':10,'하':0});
+ assert.equal(C.ratingLabel('상'),'상 · 15% 가산');assert.equal(C.ratingLabel('중'),'중 · 10% 가산');assert.equal(C.ratingLabel('하'),'하 · 가산 없음');
+ for(const v of ['상','중','하'])assert.equal((C.BASE_PERCENT+C.BONUS_PERCENT[v])/100,C.MULTIPLIERS[v]);
  const absent=await C.seal(dir,config,11,[{target:12,value:'미참여',reason:'담당 자료조사를 수행하지 않아 다른 조원이 대신 수행함.'},{target:13,value:'중'}]);
  assert(!C.issueBody(absent).includes('담당 자료조사'));
  const opened=await C.open(dir,config,make(5,11,absent),key);assert.equal(opened.ratings[0].reason,'담당 자료조사를 수행하지 않아 다른 조원이 대신 수행함.');assert.equal(absent.cipher.length,a.cipher.length);
