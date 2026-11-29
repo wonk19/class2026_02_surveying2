@@ -1,6 +1,8 @@
 (function(root){
 'use strict';
 const COURSE='surveying2-2026-2',MARK='survey2-peer-v1';
+const MULTIPLIERS=Object.freeze({'상':1,'중':0.95,'하':0.85});
+function ratingLabel(value){return value==='미참여'?'미참여 · 교수 결정':`${value} × ${MULTIPLIERS[value]===1?'1.0':MULTIPLIERS[value]}`;}
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -21,12 +23,12 @@ function header(e){return {v:1,course:COURSE,directory:e.directory,actor:e.actor
 function validRatings(directory,e,ratings){
  const a=actor(directory,e.actor);if(!a||!eligible(directory,e,e.actor)||!Array.isArray(ratings))return false;
  const ids=a.leader?a.team.members.filter(m=>m.id!==a.member.id).map(m=>m.id):[a.team.leaderId];
- return ratings.length===ids.length&&new Set(ratings.map(r=>r.target)).size===ids.length&&ratings.every(r=>ids.includes(r.target)&&['상','중','하'].includes(r.value));
+ return ratings.length===ids.length&&ratings.every(r=>r&&typeof r==='object')&&new Set(ratings.map(r=>r.target)).size===ids.length&&ratings.every(r=>ids.includes(r.target)&&(r.reason===undefined||(typeof r.reason==='string'&&r.reason.length<=100))&&(['상','중','하'].includes(r.value)||(a.leader&&r.value==='미참여'&&typeof r.reason==='string'&&r.reason.trim().length>0)));
 }
 async function seal(directory,config,id,ratings){
  const a=actor(directory,id);if(!a)throw Error('확인된 조원 계정이 아닙니다.');
  const h={v:1,course:COURSE,directory:directory.version,actor:id,group:a.team.id,kind:a.leader?'leader-members':'member-leader',keyId:config.keyId};
- if(!validRatings(directory,h,ratings))throw Error('평가 대상과 상·중·하 선택을 확인하세요.');
+ if(!validRatings(directory,h,ratings))throw Error('평가 대상·등급과 미참여 사유(1~100자)를 확인하세요.');
  const pub=await crypto.subtle.importKey('jwk',config.publicKey,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
  const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));
  const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',aes));
@@ -58,6 +60,6 @@ async function review(directory,config,records,key){
  return {latest,errors};
 }
 function issueBody(envelope){return '조원 상호평가 암호화 제출입니다. 평가 점수나 열람 키를 본문·댓글에 추가하지 마세요.\n\n<!-- '+MARK+'\n'+JSON.stringify(envelope)+'\n-->';}
-const api={COURSE,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,issueBody};
+const api={COURSE,MULTIPLIERS,ratingLabel,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,issueBody};
 if(typeof module!=='undefined')module.exports=api;else root.PeerCore=api;
 })(typeof window!=='undefined'?window:globalThis);

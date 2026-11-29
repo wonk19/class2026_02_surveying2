@@ -4,6 +4,7 @@ const directory=require('../docs/assets/peer-directory.json'),config=require('..
 async function main(){
  const t=directory.teams[0],id=t.leaderId,ratings=t.members.filter(m=>m.id!==id).map(m=>({target:m.id,value:'상'}));
  const envelope=await C.seal(directory,config,id,ratings);
+ const absent=await C.seal(directory,config,id,ratings.map(r=>({...r,value:'미참여',reason:'가'.repeat(100)})));assert.equal(absent.cipher.length,envelope.cipher.length);assert(C.parse(C.issueBody(absent)));
  const issue={number:1,user:{id,login:'registered'},body:C.issueBody(envelope)+'\nACCIDENTAL PLAIN TEXT',title:'PRIVATE TEXT',updated_at:'2026-11-29T00:00:00Z'};
  const safe=sanitize(issue);assert(safe);assert(!JSON.stringify(safe).includes('PLAIN'));assert(!JSON.stringify(safe).includes('PRIVATE'));assert(!('body' in safe));assert(!('title' in safe));
  assert.equal(sanitize({...issue,user:{id:99999,login:'registered'}}),null);assert.equal(sanitize({...issue,pull_request:{}}),null);

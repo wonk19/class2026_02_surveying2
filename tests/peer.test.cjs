@@ -22,6 +22,15 @@ async function main(){
  await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'상'}]));
  await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'10'},{target:13,value:'하'}]));
  const member=await C.seal(dir,config,12,[{target:11,value:'중'}]);
+ assert.deepEqual(C.MULTIPLIERS,{'상':1,'중':0.95,'하':0.85});
+ assert.equal(C.ratingLabel('미참여'),'미참여 · 교수 결정');
+ const absent=await C.seal(dir,config,11,[{target:12,value:'미참여',reason:'담당 자료조사를 수행하지 않아 다른 조원이 대신 수행함.'},{target:13,value:'중'}]);
+ assert(!C.issueBody(absent).includes('담당 자료조사'));
+ const opened=await C.open(dir,config,make(5,11,absent),key);assert.equal(opened.ratings[0].reason,'담당 자료조사를 수행하지 않아 다른 조원이 대신 수행함.');assert.equal(absent.cipher.length,a.cipher.length);
+ await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'미참여'},{target:13,value:'중'}]));
+ await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'미참여',reason:'   '},{target:13,value:'중'}]));
+ await assert.rejects(()=>C.seal(dir,config,11,[{target:12,value:'미참여',reason:'가'.repeat(101)},{target:13,value:'중'}]));
+ await assert.rejects(()=>C.seal(dir,config,12,[{target:11,value:'미참여',reason:'사유'}]));
  // Even if an attacker changes the outer identity to their account, GCM binds it.
  await assert.rejects(()=>C.open(dir,config,make(2,13,{...member,actor:13}),key));
  const report=await C.review(dir,config,[make(1,11,a),make(2,12,member),make(3,11,low),make(4,11,{...a,cipher:'broken'})],key);
