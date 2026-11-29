@@ -1,0 +1,14 @@
+{
+  "course": "surveying2-2026-2",
+  "keyId": "f2b27d9e-04c6-4b42-bb7e-2564b36553fb",
+  "publicKey": {
+    "key_ops": [
+      "encrypt"
+    ],
+    "ext": true,
+    "alg": "RSA-OAEP-256",
+    "kty": "RSA",
+    "n": "p-PrRvACGnbDJdR7UgX28dic3yIuxX9eJ_ybG_6tFSFKx1bykRXkpHunihrZ-MuF6tomVVk5gbtxBuZ2-EoMeKOt3coM9JsRsSJRdeZJhrmONBI863W6tGZHezpiLrHRObdZTKPnHTNFerCN1c6yQRiCLzxr92wYgozU0O_aAG4vciKWOQ5OH_UL0r19Qmnoi6nHs4SYOgb7mwIMGbksLNfCUJBrB83fKi7OZiXpV8YhGJk8gUhaamm5bliU3H7JQ3JI4aidvoTbaglMVgLbKKOV3cAlXXsyWnmJwpHsoaJx_Kf5LoKEBF4zUC9YoFCvAGURaKtbL49vii59cJB3ZpBTliE9BQJxmBhzsQYWsIvi-hyoun_QhX4fW0WAa3uc3sF3FLz4rUajHx--lw084QXjz0h6zmH1lgiuM08KIE3rggg02RC0LmxJ5oayFirrKtARynkB-pWnpJ9Qf0DXaaxI7W51HB5hgTiCkksTWK2dD9pwDyFkNOKa0av5_8C9",
+    "e": "AQAB"
+  }
+}

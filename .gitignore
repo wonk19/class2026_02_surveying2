@@ -6,3 +6,5 @@ credentials.json
 *service-account*.json
 docs/_site/
 _site/
+*교수열람키*.json
+*peer-private-key*.json

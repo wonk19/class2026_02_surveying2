@@ -1,0 +1,254 @@
+{
+  "version": "2026-11-29-v1",
+  "course": "surveying2-2026-2",
+  "teams": [
+    {
+      "id": 1,
+      "leaderId": 326742058,
+      "members": [
+        {
+          "name": "KIM YEEUN",
+          "id": 329586262,
+          "login": "kim25-pnu"
+        },
+        {
+          "name": "PARK SEUNGWON",
+          "id": 349829468,
+          "login": "parkswon0316"
+        },
+        {
+          "name": "LEE DONGGEON",
+          "id": 326742058,
+          "login": "donggeon0203"
+        },
+        {
+          "name": "정유경",
+          "id": 349841502,
+          "login": "vlrl5401-21"
+        },
+        {
+          "name": "Han JeongJin",
+          "id": 289379170,
+          "login": "jjhasdf2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "leaderId": 326741718,
+      "members": [
+        {
+          "name": "김민수",
+          "id": 74171551,
+          "login": "4rte4teterter"
+        },
+        {
+          "name": "KIM TAEWOOK",
+          "id": 332706939,
+          "login": "tbon0w"
+        },
+        {
+          "name": "변예빈",
+          "id": 328884849,
+          "login": "byun9031-cmd"
+        },
+        {
+          "name": "장영훈",
+          "id": 326741625,
+          "login": "yeonghunjang24"
+        },
+        {
+          "name": "Hwang Sungjun",
+          "id": 326741718,
+          "login": "sungjun0107"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "leaderId": 327787531,
+      "members": [
+        {
+          "name": "KIM GYEUNGJUN",
+          "id": 326752507,
+          "login": "kimgj433"
+        },
+        {
+          "name": "KIM JANGHOON",
+          "id": 327787531,
+          "login": "rlawkdgns3550-cmyk"
+        },
+        {
+          "name": "PARK HYOBEEN",
+          "id": 326882392,
+          "login": "hyobeen124"
+        },
+        {
+          "name": "LI JONGYUN",
+          "id": 326741882,
+          "login": "jongyun0115"
+        },
+        {
+          "name": "Jinillhwa",
+          "id": 351254820,
+          "login": "agesupra7005-debug"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "leaderId": 350763621,
+      "members": [
+        {
+          "name": "김민채",
+          "id": 350961282,
+          "login": "minchae3203-ai"
+        },
+        {
+          "name": "KIM HYEWON",
+          "id": 328729446,
+          "login": "97hjcnrg6r-cmd"
+        },
+        {
+          "name": "backseungyeol",
+          "id": 350763621,
+          "login": "202325266-bsy"
+        },
+        {
+          "name": "이창민",
+          "id": 326741687,
+          "login": "HotGookBBab"
+        },
+        {
+          "name": "최영우",
+          "id": 291715794,
+          "login": "choeyeongu40-bit"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "leaderId": 326741904,
+      "members": [
+        {
+          "name": "김찬혁",
+          "id": 326741562,
+          "login": "dujuchi04"
+        },
+        {
+          "name": "BAE JIYOUNG",
+          "id": 329764845,
+          "login": "bjjyyy217"
+        },
+        {
+          "name": "이주원",
+          "id": 351253931,
+          "login": "joyshare02-web"
+        },
+        {
+          "name": "CHA SOOIN",
+          "id": 326741904,
+          "login": "chasooin"
+        },
+        {
+          "name": "KANG SUNGGON",
+          "id": 345122483,
+          "login": "ksk2848048-blip"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "leaderId": 326741739,
+      "members": [
+        {
+          "name": "KIM EUNBYEOL",
+          "id": 326741739,
+          "login": "kimeunbyeol244"
+        },
+        {
+          "name": "박준영",
+          "id": 326741586,
+          "login": "junyoung-hub"
+        },
+        {
+          "name": "유성준",
+          "id": 351164950,
+          "login": "YSJ-111"
+        },
+        {
+          "name": "장주영",
+          "id": 351138001,
+          "login": "j-y20ng"
+        },
+        {
+          "name": "하동협",
+          "id": 351254615,
+          "login": "ha-dong-hyup"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "leaderId": 350722988,
+      "members": [
+        {
+          "name": "Kim dae yun",
+          "id": 328883081,
+          "login": "KDY1013"
+        },
+        {
+          "name": "김지희",
+          "id": 329757483,
+          "login": "jhee5630"
+        },
+        {
+          "name": "Bae sion",
+          "id": 329764216,
+          "login": "sionking-11"
+        },
+        {
+          "name": "LIM DONGKYU",
+          "id": 326741595,
+          "login": "gyu3802-coder"
+        },
+        {
+          "name": "CHOI SEONWOO",
+          "id": 350722988,
+          "login": "woo0754-hash"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "leaderId": 326742008,
+      "members": [
+        {
+          "name": "kim boseong",
+          "id": 326742008,
+          "login": "rlaqhtjd-2026"
+        },
+        {
+          "name": "PARK SEONGHYEON",
+          "id": 326741902,
+          "login": "parkseonghyeon04"
+        },
+        {
+          "name": "오원길",
+          "id": 326742032,
+          "login": "wongil2"
+        },
+        {
+          "name": "CHO IJUN",
+          "id": 350145951,
+          "login": "ij1001-pnu"
+        },
+        {
+          "name": "Choi hanna",
+          "id": 326742656,
+          "login": "hanna0810476"
+        }
+      ]
+    }
+  ]
+}
