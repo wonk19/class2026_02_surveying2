@@ -27,15 +27,26 @@ async function review(){if(!key||!snapshot)return;const run=++epoch,localKey=key
  if(result.errors.length){const p=el('p',`검증에서 제외된 제출: ${result.errors.map(e=>'#'+e.issue).join(', ')}. 유효한 이전 평가는 유지합니다.`);p.className='error';$('review-results').append(p);}
  message('review-state',`유효 제출 ${completed}/${total}명 · 갱신 ${new Date(snapshot.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`);
 }
-async function load(){ready=false;epoch++;$('refresh').disabled=true;hideEditor();message('load-state','명단과 제출 자료를 확인하는 중입니다.');try{
+function showParticipation(){
+ const groups=C.participation(directory,config,snapshot.records),body=$('participation-body');body.replaceChildren();
+ let total=0,submitted=0;
+ for(const t of groups)for(const m of t.members){total++;if(m.submitted)submitted++;
+  const row=el('tr');const name=el('th',m.name);name.scope='row';
+  const status=el('td'),badge=el('span',m.submitted?'제출':'미제출');badge.className=m.submitted?'submission-done':'submission-pending';status.append(badge);
+  row.append(el('td',`${t.group}조`),name,el('td',m.leader?'조장 → 조원':'조원 → 조장'),status);body.append(row);
+ }
+ message('participation-summary',`전체 ${total}명 · 제출 ${submitted}명 · 미제출 ${total-submitted}명`);
+ $('participation-updated').textContent=`자료 갱신: ${new Date(snapshot.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`;
+}
+async function load(){ready=false;epoch++;$('participation-body').replaceChildren();message('participation-summary','제출 현황을 확인하는 중입니다.');$('participation-updated').textContent='';$('refresh').disabled=true;hideEditor();message('load-state','명단과 제출 자료를 확인하는 중입니다.');try{
  [directory,config]=await Promise.all([json('assets/peer-directory.json'),json('assets/peer-public-key.json')]);
  const stamp=Date.now(),urls=[`assets/peer-records.json?v=${stamp}`,`https://raw.githubusercontent.com/${REPO}/main/docs/assets/peer-records.json?v=${stamp}`];
  const versions=(await Promise.allSettled(urls.map(json))).filter(r=>r.status==='fulfilled').map(r=>r.value).filter(v=>v.schema===1&&Array.isArray(v.records)&&v.directory===directory.version&&Number.isFinite(Date.parse(v.generatedAt)));
  if(!versions.length)throw Error('제출 자료를 불러오지 못했습니다. 새로고침 후 작성하세요.');
  snapshot=versions.sort((a,b)=>Date.parse(b.generatedAt)-Date.parse(a.generatedAt))[0];
  const selected=$('team-select').value;$('team-select').replaceChildren();for(const t of directory.teams){const opt=el('option',`${t.id}조`);opt.value=t.id;$('team-select').append(opt);}if(selected)$('team-select').value=selected;
- ready=true;$('team-select').disabled=false;showTeam();message('load-state','명단 확인 완료 · 제출 후 자동 반영까지 잠시 걸릴 수 있습니다. 최종 유효 여부는 교수 열람 시 검증합니다.');if(key)await review();
- }catch(e){message('load-state',e.message,true);$('leader-open').disabled=true;$('member-list').replaceChildren();}finally{$('refresh').disabled=false;}}
+ showParticipation();ready=true;$('team-select').disabled=false;showTeam();message('load-state','명단 확인 완료 · 제출 후 자동 반영까지 잠시 걸릴 수 있습니다. 최종 유효 여부는 교수 열람 시 검증합니다.');if(key)await review();
+ }catch(e){message('participation-summary','제출 현황을 불러오지 못했습니다. 새로고침해 주세요.',true);message('load-state',e.message,true);$('leader-open').disabled=true;$('member-list').replaceChildren();}finally{$('refresh').disabled=false;}}
  $('rating-form').onsubmit=async event=>{event.preventDefault();if(!ready||!actorId||!event.currentTarget.reportValidity())return;const submit=event.currentTarget.querySelector('[type=submit]');submit.disabled=true;try{
  const a=C.actor(directory,actorId),ids=a.leader?a.team.members.filter(m=>m.id!==actorId).map(m=>m.id):[a.team.leaderId],f=new FormData(event.currentTarget);
  const ratings=ids.map(target=>{const value=f.get(`rating-${target}`);return value==='미참여'?{target,value,reason:String(f.get(`reason-${target}`)||'').trim()}:{target,value};});const envelope=await C.seal(directory,config,actorId,ratings),body=C.issueBody(envelope);

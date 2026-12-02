@@ -60,7 +60,15 @@ async function review(directory,config,records,key){
  }
  return {latest,errors};
 }
+// Public participation only: never decrypt or return evaluation content.
+function participation(directory,config,records){
+ const submitted=new Set();
+ for(const r of records||[]){const e=r?.envelope;
+  if(e&&e.keyId===config.keyId&&eligible(directory,e,r.user?.id))submitted.add(r.user.id);
+ }
+ return directory.teams.map(t=>({group:t.id,members:t.members.map(m=>({name:m.name,leader:m.id===t.leaderId,submitted:submitted.has(m.id)}))}));
+}
 function issueBody(envelope){return '조원 상호평가 암호화 제출입니다. 평가 점수나 열람 키를 본문·댓글에 추가하지 마세요.\n\n<!-- '+MARK+'\n'+JSON.stringify(envelope)+'\n-->';}
-const api={COURSE,MULTIPLIERS,BASE_PERCENT,BONUS_PERCENT,ratingLabel,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,issueBody};
+const api={COURSE,MULTIPLIERS,BASE_PERCENT,BONUS_PERCENT,ratingLabel,actor,eligible,parse,fingerprint,validRatings,seal,importPrivate,open,review,participation,issueBody};
 if(typeof module!=='undefined')module.exports=api;else root.PeerCore=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const C=require('../docs/assets/peer-core.js');
+const d={version:'official',teams:[{id:1,leaderId:1,members:[{id:1,name:'A'},{id:2,name:'B'}]}]},config={keyId:'current'};
+const record=(id,extra={})=>({user:{id},envelope:{v:1,course:C.COURSE,directory:d.version,actor:id,group:1,kind:id===1?'leader-members':'member-leader',keyId:config.keyId,cipher:'PRIVATE_CIPHER',ratings:[{value:'PRIVATE_SCORE',reason:'PRIVATE_REASON'}],...extra}});
+let result=C.participation(d,config,[record(1),record(1),record(2,{directory:'retired'})]);
+assert.deepEqual(result,[{group:1,members:[{name:'A',leader:true,submitted:true},{name:'B',leader:false,submitted:false}]}]);
+assert(!JSON.stringify(result).includes('PRIVATE'));
+for(const extra of [{actor:99},{group:2},{kind:'member-leader'},{keyId:'wrong'},{directory:'old'}])assert.equal(C.participation(d,config,[record(1,extra)])[0].members[0].submitted,false);
+assert.equal(C.participation(d,config,[null,{},record(2)])[0].members[1].submitted,true);
+assert(C.participation(d,config,[])[0].members.every(m=>!m.submitted));
+console.log('PASS: status-only allowlist, no scores/reasons/ciphertext, current round/account/key filtering, duplicate submissions, empty state');
