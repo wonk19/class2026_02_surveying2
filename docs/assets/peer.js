@@ -38,12 +38,30 @@ function showParticipation(){
  message('participation-summary',`전체 ${total}명 · 제출 ${submitted}명 · 미제출 ${total-submitted}명`);
  $('participation-updated').textContent=`자료 갱신: ${new Date(snapshot.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`;
 }
+let refreshingParticipation=false;
+async function fetchSnapshot(round){
+ const stamp=Date.now(),urls=[`assets/peer-records.json?v=${stamp}`,`https://raw.githubusercontent.com/${REPO}/main/docs/assets/peer-records.json?v=${stamp}`];
+ const versions=(await Promise.allSettled(urls.map(json))).filter(r=>r.status==='fulfilled').map(r=>r.value).filter(v=>v.schema===1&&Array.isArray(v.records)&&v.directory===round&&Number.isFinite(Date.parse(v.generatedAt)));
+ if(!versions.length)throw Error('제출 자료를 불러오지 못했습니다. 새로고침 후 작성하세요.');
+ return versions.sort((a,b)=>Date.parse(b.generatedAt)-Date.parse(a.generatedAt))[0];
+}
+async function refreshParticipation(){
+ if(!ready||document.hidden||refreshingParticipation)return;
+ refreshingParticipation=true;const currentDirectory=directory;
+ try{
+  const next=await fetchSnapshot(currentDirectory.version);
+  if(!ready||directory!==currentDirectory)return;
+  if(!snapshot||Date.parse(next.generatedAt)>=Date.parse(snapshot.generatedAt)){
+   snapshot=next;showParticipation();
+  }
+  message('participation-auto',`30초마다 자동 확인 · 마지막 확인 ${new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'})}`);
+ }catch{
+  if(ready&&directory===currentDirectory)message('participation-auto','자동 갱신 연결 지연 · 마지막 현황을 유지하며 다시 시도합니다.',true);
+ }finally{refreshingParticipation=false;}
+}
 async function load(){ready=false;epoch++;$('participation-body').replaceChildren();message('participation-summary','제출 현황을 확인하는 중입니다.');$('participation-updated').textContent='';$('refresh').disabled=true;hideEditor();message('load-state','명단과 제출 자료를 확인하는 중입니다.');try{
  [directory,config]=await Promise.all([json('assets/peer-directory.json'),json('assets/peer-public-key.json')]);
- const stamp=Date.now(),urls=[`assets/peer-records.json?v=${stamp}`,`https://raw.githubusercontent.com/${REPO}/main/docs/assets/peer-records.json?v=${stamp}`];
- const versions=(await Promise.allSettled(urls.map(json))).filter(r=>r.status==='fulfilled').map(r=>r.value).filter(v=>v.schema===1&&Array.isArray(v.records)&&v.directory===directory.version&&Number.isFinite(Date.parse(v.generatedAt)));
- if(!versions.length)throw Error('제출 자료를 불러오지 못했습니다. 새로고침 후 작성하세요.');
- snapshot=versions.sort((a,b)=>Date.parse(b.generatedAt)-Date.parse(a.generatedAt))[0];
+ snapshot=await fetchSnapshot(directory.version);
  const selected=$('team-select').value;$('team-select').replaceChildren();for(const t of directory.teams){const opt=el('option',`${t.id}조`);opt.value=t.id;$('team-select').append(opt);}if(selected)$('team-select').value=selected;
  showParticipation();ready=true;$('team-select').disabled=false;showTeam();message('load-state','명단 확인 완료 · 제출 후 자동 반영까지 잠시 걸릴 수 있습니다. 최종 유효 여부는 교수 열람 시 검증합니다.');if(key)await review();
  }catch(e){message('participation-summary','제출 현황을 불러오지 못했습니다. 새로고침해 주세요.',true);message('load-state',e.message,true);$('leader-open').disabled=true;$('member-list').replaceChildren();}finally{$('refresh').disabled=false;}}
@@ -58,5 +76,9 @@ async function load(){ready=false;epoch++;$('participation-body').replaceChildre
  $('submit-link').onclick=async e=>{if(e.currentTarget.dataset.copy!=='true')return;try{await navigator.clipboard.writeText($('encrypted-body').value);}catch{e.preventDefault();$('encrypted-body').hidden=false;$('encrypted-body').focus();$('encrypted-body').select();message('submit-message','자동 복사가 차단되었습니다. 선택된 암호문을 복사하고 GitHub에서 제출을 다시 누르세요.');$('submit-link').dataset.copy='false';}};
  $('key-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;lock();try{if(file.size>20000)throw Error('열람 키 파일을 확인하세요.');key=await C.importPrivate(JSON.parse(await file.text()),config);await review();}catch{lock();message('review-state','이 수업의 교수 열람 키 파일인지 확인하세요.',true);}};
  $('team-select').onchange=showTeam;$('refresh').onclick=load;$('cancel').onclick=hideEditor;$('lock').onclick=lock;
+ setInterval(refreshParticipation,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshParticipation();});
+ window.addEventListener('focus',refreshParticipation);
+ window.addEventListener('pageshow',refreshParticipation);
  window.addEventListener('pagehide',()=>{lock();hideEditor();});load();
 })();
