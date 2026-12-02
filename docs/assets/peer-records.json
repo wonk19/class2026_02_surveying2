@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "wonk19/class2026_02_surveying2",
   "directory": "2026-12-02-official-v1",
-  "generatedAt": "2026-12-02T10:39:18.475Z",
+  "generatedAt": "2026-12-02T10:39:32.963Z",
   "records": [
     {
       "number": 233,
@@ -431,6 +431,26 @@
         "login": "joyshare02-web"
       },
       "updated_at": "2026-12-02T10:39:08Z",
+      "envelope": {
+        "v": 1,
+        "course": "surveying2-2026-2",
+        "directory": "2026-12-02-official-v1",
+        "actor": 351253931,
+        "group": 5,
+        "kind": "member-leader",
+        "keyId": "f2b27d9e-04c6-4b42-bb7e-2564b36553fb",
+        "iv": "rCiqumnB6ICpBgRP",
+        "wrapped": "gQSuTi+RspgLo/vh29t7hb1tzwPIOodTCME4g1WxDLPysYY5g4+otRqBSVtEdDV2bWC/RzA1nkgI0XfaDfzaJb/6X89a3GfcyfmkZ9ay6anYmRL7ikiUuGp2h1D0vJRwtCEPpHGEfv6J+zn/7bHByxksMZogoYTUOYAyGTRhhN6xmXz3DEOw1bSV2BDzGud9Sqouj4GQmLiDo7go9mMe5M9XTYeYqbN0hbt3gICrgkOWcTa/FgUTBFWSz0g8cQt7LLjP1preGRzEZquMXxvzQEUIv4DDBxyagUK2ocSycXaOyZgjDivcNL2KJb1TB8s8NL3bF0GiHF67YryI0o0/xPXER9lnLbcfmKEz44ReC6A10WV4YtGABuuldwIeNdv19n9yVpjR7ibkmV8owkK9QvK4+WK6sMsPBuGLXOGsCksRX38rp9KERnlwfC9VZpRPuzVVIYYZ/JpeJlQy49K9PeLTGeRGRlCrWdvFh2IJP8xXV2tdz2iJF8EpRki3oqch",
+        "cipher": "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"
+      }
+    },
+    {
+      "number": 255,
+      "user": {
+        "id": 351253931,
+        "login": "joyshare02-web"
+      },
+      "updated_at": "2026-12-02T10:39:23Z",
       "envelope": {
         "v": 1,
         "course": "surveying2-2026-2",
