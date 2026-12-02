@@ -30,10 +30,19 @@ async function review(){if(!key||!snapshot)return;const run=++epoch,localKey=key
 function showParticipation(){
  const groups=C.participation(directory,config,snapshot.records),body=$('participation-body');body.replaceChildren();
  let total=0,submitted=0;
- for(const t of groups)for(const m of t.members){total++;if(m.submitted)submitted++;
-  const row=el('tr');const name=el('th',m.name);name.scope='row';
-  const status=el('td'),badge=el('span',m.submitted?'제출':'미제출');badge.className=m.submitted?'submission-done':'submission-pending';status.append(badge);
-  row.append(el('td',`${t.group}조`),name,el('td',m.leader?'조장 → 조원':'조원 → 조장'),status);body.append(row);
+ for(const t of groups){
+  const members=[...t.members].sort((a,b)=>Number(b.leader)-Number(a.leader));
+  const heading=el('tr');heading.className='participation-group-heading';
+  const groupTitle=el('th',`${t.group}조`);groupTitle.colSpan=4;
+  const count=el('span',`제출 ${members.filter(m=>m.submitted).length} / ${members.length}명`);count.className='group-submission-count';groupTitle.append(count);heading.append(groupTitle);body.append(heading);
+  for(const [index,m] of members.entries()){total++;if(m.submitted)submitted++;
+   const row=el('tr');row.className=m.leader?'participation-leader-row':'';
+   const name=el('th',m.name);name.scope='row';
+   if(m.leader){const badge=el('span','★ 조장');badge.className='leader-badge';name.append(badge);}
+   const status=el('td'),badge=el('span',m.submitted?'제출':'미제출');badge.className=m.submitted?'submission-done':'submission-pending';status.append(badge);
+   if(index===0){const group=el('td',`${t.group}조`);group.rowSpan=members.length;group.className='participation-group-cell';row.append(group);}
+   row.append(name,el('td',m.leader?'조장 → 조원':'조원 → 조장'),status);body.append(row);
+  }
  }
  message('participation-summary',`전체 ${total}명 · 제출 ${submitted}명 · 미제출 ${total-submitted}명`);
  $('participation-updated').textContent=`자료 갱신: ${new Date(snapshot.generatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`;
