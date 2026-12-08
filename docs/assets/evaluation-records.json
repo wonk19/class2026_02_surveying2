@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "wonk19/class2026_02_surveying2",
-  "generatedAt": "2026-12-08T06:17:30.921Z",
+  "generatedAt": "2026-12-08T06:18:02.817Z",
   "issues": [
     {
       "number": 186,
@@ -470,6 +470,18 @@
       "html_url": "https://github.com/wonk19/class2026_02_surveying2/issues/289",
       "created_at": "2026-12-08T06:17:18Z",
       "updated_at": "2026-12-08T06:17:18Z"
+    },
+    {
+      "number": 290,
+      "title": "[1조][교수 평가] 총점 80 / 100",
+      "body": "1조 프로젝트 평가\n\n연구배경: 14 / 20 | 발표자: 정유경\n코멘트: 연구 주제에 대한 당위성이 부족함. 그림과 같은 보조자료가 뒷받침이 되어 있고 문헌을 통해 기존 지식과 연결되어 있음\n연구질문 / 세부목적: 16 / 20 | 발표자: Han JeongJin\n코멘트: 없음\n재료 / 방법: 14 / 15 | 발표자: KIM YEEUN\n코멘트: - 연구 목적에서 제시한 내용을 재료 및 방법으로 연결하여 설명함.\n- 자료의 시간적 범위와 공간적 범위를 명확하게 제시할 필요가 있음.\n연구결과: 10 / 15 | 발표자: PARK SEUNGWON\n코멘트: - 분석의 깊이를 더할 수 있도록 추가적인 분석이 필요함.\n토의 / 토론 / 해석: 13 / 15 | 발표자: LEE DONGGEON\n코멘트: 없음\n결론: 13 / 15 | 발표자: LEE DONGGEON\n코멘트: 없음\n총점 80 / 100\n\n평가 의견: 없음\n\n공개 평가입니다. wonk19 계정의 기록만 반영합니다.\n<!-- survey2-action-v2\n{\"kind\":\"grade\",\"group\":1,\"base\":213,\"scores\":[14,16,14,10,13,13],\"note\":\"\",\"presenters\":[\"정유경\",\"Han JeongJin\",\"KIM YEEUN\",\"PARK SEUNGWON\",\"LEE DONGGEON\",\"LEE DONGGEON\"],\"comments\":[\"연구 주제에 대한 당위성이 부족함. 그림과 같은 보조자료가 뒷받침이 되어 있고 문헌을 통해 기존 지식과 연결되어 있음\",\"\",\"- 연구 목적에서 제시한 내용을 재료 및 방법으로 연결하여 설명함.\\n- 자료의 시간적 범위와 공간적 범위를 명확하게 제시할 필요가 있음.\",\"- 분석의 깊이를 더할 수 있도록 추가적인 분석이 필요함.\",\"\",\"\"]}\n-->",
+      "user": {
+        "id": 40270480,
+        "login": "wonk19"
+      },
+      "html_url": "https://github.com/wonk19/class2026_02_surveying2/issues/290",
+      "created_at": "2026-12-08T06:17:52Z",
+      "updated_at": "2026-12-08T06:17:52Z"
     }
   ]
 }
