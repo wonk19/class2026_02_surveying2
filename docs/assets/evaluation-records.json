@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "wonk19/class2026_02_surveying2",
-  "generatedAt": "2026-12-08T06:15:01.531Z",
+  "generatedAt": "2026-12-08T06:15:55.040Z",
   "issues": [
     {
       "number": 186,
@@ -434,6 +434,18 @@
       "html_url": "https://github.com/wonk19/class2026_02_surveying2/issues/286",
       "created_at": "2026-12-08T06:14:48Z",
       "updated_at": "2026-12-08T06:14:48Z"
+    },
+    {
+      "number": 287,
+      "title": "[3조][교수 평가] 총점 76 / 100",
+      "body": "3조 프로젝트 평가\n\n연구배경: 14 / 20 | 발표자: KIM JANGHOON\n코멘트: 야간광량과 NO2를 같이 봐야할 필요성과 중요성이 잘 설득이 되지 않음. 시각자료 및 참고문헌이 기입되어 있음\n연구질문 / 세부목적: 14 / 20 | 발표자: LI JONGYUN\n코멘트: 없음\n재료 / 방법: 11 / 15 | 발표자: KIM JANGHOON\n코멘트: - 사용 자료에 대한 설명이 상세하게 제시됨.\n- 자료의 시간적·공간적 범위를 설명함.\n- 전처리 과정을 비교적 잘 설명함.\n연구결과: 13 / 15 | 발표자: KIM JANGHOON\n코멘트: - 연구결과를 잘 도출함.\n- 통계 분석을 적절하게 사용함.\n토의 / 토론 / 해석: 12 / 15 | 발표자: LI JONGYUN\n코멘트: 없음\n결론: 12 / 15 | 발표자: LI JONGYUN\n코멘트: 없음\n총점 76 / 100\n\n평가 의견: 없음\n\n공개 평가입니다. wonk19 계정의 기록만 반영합니다.\n<!-- survey2-action-v2\n{\"kind\":\"grade\",\"group\":3,\"base\":215,\"scores\":[14,14,11,13,12,12],\"note\":\"\",\"presenters\":[\"KIM JANGHOON\",\"LI JONGYUN\",\"KIM JANGHOON\",\"KIM JANGHOON\",\"LI JONGYUN\",\"LI JONGYUN\"],\"comments\":[\"야간광량과 NO2를 같이 봐야할 필요성과 중요성이 잘 설득이 되지 않음. 시각자료 및 참고문헌이 기입되어 있음\",\"\",\"- 사용 자료에 대한 설명이 상세하게 제시됨.\\n- 자료의 시간적·공간적 범위를 설명함.\\n- 전처리 과정을 비교적 잘 설명함.\",\"- 연구결과를 잘 도출함.\\n- 통계 분석을 적절하게 사용함.\",\"\",\"\"]}\n-->",
+      "user": {
+        "id": 40270480,
+        "login": "wonk19"
+      },
+      "html_url": "https://github.com/wonk19/class2026_02_surveying2/issues/287",
+      "created_at": "2026-12-08T06:15:44Z",
+      "updated_at": "2026-12-08T06:15:44Z"
     }
   ]
 }
