@@ -1,0 +1,27 @@
+name: Private grade response
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+concurrency:
+  group: private-grade-responses
+  cancel-in-progress: false
+jobs:
+  respond:
+    if: startsWith(github.event.issue.title, '[내 성적 조회]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Encrypt only the authenticated author's result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRIVATE_GRADE_DATA: ${{ secrets.PRIVATE_GRADE_DATA }}
+        run: node 01_공통코드/respond-private-grade.cjs
