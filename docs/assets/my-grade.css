@@ -27,3 +27,14 @@
   .subjects li{font-size:14px}.subjects span{font-size:12px}
   #open-card{font-size:15px}
 }
+.personal-grades main{padding-top:clamp(24px,4vh,44px)}
+.personal-grades .lead{margin-bottom:20px}
+.notice .subjects{margin:18px 0;padding:14px 0}
+.invitation h3{font-size:16px;margin:0 0 8px}
+.invitation p{line-height:1.65;font-size:15px;margin:6px 0}
+.invitation a{color:#14634a;font-weight:700}
+.invitation bdi{overflow-wrap:anywhere;word-break:normal}
+.invitation{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #dfe5df}
+.notice #message{margin-bottom:12px}
+@media(max-width:520px){.invitation p,.notice #message{font-size:14px}.subjects li{padding-inline:3px}}
+.invitation strong{white-space:nowrap}

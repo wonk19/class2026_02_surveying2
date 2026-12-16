@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>측량학2 · 내 성적 확인</title>
   <link rel="stylesheet" href="assets/board.css?v=identity-2">
-  <link rel="stylesheet" href="assets/my-grade.css?v=private-2">
+  <link rel="stylesheet" href="assets/my-grade.css?v=private-3">
 </head>
 <body class="personal-grades">
 <a class="skip" href="#main">본문으로 이동</a>
@@ -30,24 +30,30 @@
         <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/>
       </svg>
       <h2 id="notice-title">개인 성적표</h2>
-      <span id="badge">학생 성적 미등록</span>
+      <span id="badge">비공개</span>
     </div>
     <ul class="subjects" aria-label="조회 항목">
       <li>출석점수 <span>10점 만점</span></li>
       <li>중간고사 <span>100점 만점</span></li>
       <li>최종 학점 <span>등급</span></li>
     </ul>
-    <p id="message">학생 성적은 아직 등록되지 않았습니다. 현재는 교수 계정에서만 시험 조회가 가능합니다.</p>
-    <a id="open-card" class="button" href="https://github.com/login?return_to=%2Fwonk19%2Fsurveying2-2026-2-grade-preview" rel="noreferrer">GitHub로 교수용 성적표 열기 ↗</a>
-    <p class="help">로그인 후 GitHub에서 성적표가 열립니다. 새로고침해도 다시 볼 수 있습니다.</p>
+    <div class="invitation" id="invitation">
+      <h3>처음 확인하는 경우</h3>
+      <p>수업에 등록한 계정으로 <a href="https://github.com/notifications" rel="noreferrer">GitHub 알림함 ↗</a> 또는 계정에 연결된 이메일을 확인하세요.</p>
+      <p><strong>wonk19</strong>가 보낸 <bdi>surveying2-2026-2-grade-…</bdi> 초대에서 <strong>View invitation</strong>을 누르고 <strong>Accept invitation</strong>을 선택하세요. 초대를 수락하면 개인 성적표가 열립니다.</p>
+    </div>
+    <p id="message">이미 수락했다면 아래 버튼을 누르고 목록에서 본인 성적표를 여세요.</p>
+    <a id="open-card" class="button" href="https://github.com/login?return_to=%2Fsearch%3Ftype%3Drepositories%26q%3Duser%253Awonk19%2520is%253Aprivate%2520surveying2-2026-2-grade%2520in%253Aname" rel="noreferrer">GitHub에서 내 성적표 찾기 ↗</a>
+    <p class="help">성적표 주소를 즐겨찾기에 저장하면 다음부터 바로 열 수 있습니다.</p>
   </section>
   <details>
-    <summary>성적표가 열리지 않나요?</summary>
-    <p>GitHub에서 404가 표시되면 로그인한 계정을 확인하세요. 다른 계정으로는 성적표를 열 수 없습니다.</p>
-    <a id="direct" rel="noreferrer" href="https://github.com/wonk19/surveying2-2026-2-grade-preview">로그인한 계정으로 바로 열기 ↗</a>
+    <summary>초대나 성적표가 보이지 않나요?</summary>
+    <p>GitHub 알림함에서 <strong>All</strong>을 선택하고 이메일의 스팸함도 확인하세요. 404가 표시되면 수업에 등록한 계정으로 로그인했는지 확인하세요.</p>
+    <p>초대를 막 수락해 검색 목록이 비어 있으면 초대 메일의 저장소 링크를 다시 여세요. 계속 열리지 않으면 교수에게 개별적으로 문의하세요.</p>
+    <a id="direct" rel="noreferrer" href="https://github.com/search?type=repositories&amp;q=user%3Awonk19%20is%3Aprivate%20surveying2-2026-2-grade%20in%3Aname">로그인한 계정으로 다시 열기 ↗</a>
   </details>
   <p class="safety">공용 컴퓨터에서는 확인을 마친 뒤 GitHub에서 로그아웃하세요.</p>
 </main>
-<script src="assets/my-grade.js?v=private-2" defer></script>
+<script src="assets/my-grade.js?v=private-3" defer></script>
 </body>
 </html>
